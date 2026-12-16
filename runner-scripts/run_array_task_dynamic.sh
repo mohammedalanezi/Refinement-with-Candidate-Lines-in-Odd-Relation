@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=tpls_refine
+#SBATCH --job-name=tpls_refine_odd
 #SBATCH --cpus-per-task=1
 #SBATCH --mem-per-cpu=8G
 #
@@ -21,7 +21,7 @@ set -uo pipefail
 # ---------------------------------------------------------------------
 WORKDIR="${PROJECTDIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 
-BINDIR="$HOME/projects/def-stevens/mo13/Refinement-with-Candidate-Lines"
+BINDIR="$HOME/projects/def-stevens/mo13/Refinement-with-Candidate-Lines-in-Odd-Relation"
 BINARY="${BINARY:-./template_dynamic}"     # compiled with ISCLUSTER=1, lives in BINDIR
 
 RANGES_CONF="$WORKDIR/ranges.conf"
