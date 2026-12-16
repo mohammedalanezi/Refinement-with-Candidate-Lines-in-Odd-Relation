@@ -38,7 +38,7 @@ IDXMAP_DIR="$WORKDIR/idxmaps_dynamic"
 OUTPUTDIR="${SCRATCH:-}/sat_solver/runs_odd"
 
 START=0
-END=6964
+END=29
 TIME_LIMIT="03:00:00"
 MAX_INFLIGHT=900     # stay safely under the ~1000 pending+running job cap most Alliance Canada general-purpose clusters apply per account.
 THROTTLE=""           # optional: cap concurrently RUNNING tasks this round, e.g. --throttle 100 -> sbatch --array=1-K%100
