@@ -28,7 +28,7 @@ WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 RANGES_CONF="$WORKDIR/ranges.conf"
 ARRAY_SCRIPT="$WORKDIR/run_array_task_dynamic.sh"
-JOBNAME="tpls_refine"
+JOBNAME="tpls_refine_odd"
 
 # Where idxmap files are kept (safe to keep in project space -- small files).
 IDXMAP_DIR="$WORKDIR/idxmaps_dynamic"
