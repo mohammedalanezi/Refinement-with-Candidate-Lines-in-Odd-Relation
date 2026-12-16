@@ -78,7 +78,7 @@ using namespace std;
 
 // ---- Build configuration (each can be overridden with -D) ----
 #ifndef ISCLUSTER
-#define ISCLUSTER 0
+#define ISCLUSTER 1
 #endif
 // Refinement step (see partial_solution_refinement.cpp): 0 = custom exact cover, 1 = exact cover as a SAT instance.
 #ifndef SATREFINEMENT
@@ -113,7 +113,7 @@ static int TEMPLATE_ID = -1; // Record of the template in templates.bin, or -1 i
 
 #if ISCLUSTER == 1
 static const string project_dir = string(getenv("HOME") ? getenv("HOME") : ".") + "/projects/def-stevens/mo13";
-static const string default_binary_file = project_dir + "/Refinement-with-Candidate-Lines/templates.bin";
+static const string default_binary_file = project_dir + "/Refinement-with-Candidate-Lines-in-Odd-Relation/templates.bin";
 static const string default_march_cu_path = project_dir + "/CnC/march_cu/march_cu";
 static const string scratch_dir = string(getenv("SCRATCH") ? getenv("SCRATCH") : project_dir);
 #else

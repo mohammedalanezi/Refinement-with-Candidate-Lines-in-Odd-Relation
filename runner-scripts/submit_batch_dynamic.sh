@@ -7,7 +7,7 @@
 # for whichever indices i in [--start,--end] are not already completed and not already queued/running, fit as many under the account's job limit.
 #
 # Scripts (this file, run_array_task_dynamic.sh, lib_dynamic.sh, ranges.conf) live in your project space.
-# All generated output (logs, solutions, proofs, dynamic clauses, slurm output) goes to $SCRATCH/sat_solver/runs_dynamic/ on the cluster.
+# All generated output (logs, solutions, proofs, dynamic clauses, slurm output) goes to $SCRATCH/sat_solver/runs_odd/ on the cluster.
 #
 # This is safe to re-run any time: it always recomputes what's left to do straight from the log files and from squeue, so there's no shared
 # state between runs to get out of sync, and no long-lived coordinator process is required. Each array task is fully independent.
@@ -34,8 +34,8 @@ JOBNAME="tpls_refine"
 IDXMAP_DIR="$WORKDIR/idxmaps_dynamic"
 
 # Root output directory in scratch. Completion detection, Slurm output, and all per-template files live here. Must be the same value on both
-# the login node (for completion scanning) and compute nodes (for writing). Defaults to $SCRATCH/sat_solver/runs_dynamic if not overridden via --outputdir.
-OUTPUTDIR="${SCRATCH:-}/sat_solver/runs_dynamic"
+# the login node (for completion scanning) and compute nodes (for writing). Defaults to $SCRATCH/sat_solver/runs_odd if not overridden via --outputdir.
+OUTPUTDIR="${SCRATCH:-}/sat_solver/runs_odd"
 
 START=0
 END=6964

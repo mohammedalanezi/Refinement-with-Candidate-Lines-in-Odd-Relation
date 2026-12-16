@@ -30,7 +30,7 @@ RANGES_CONF="$WORKDIR/ranges.conf"
 BIN_FILE="${BIN_FILE:-}"       # --bin   (templates.bin)
 MARCH_CU="${MARCH_CU:-}"       # --march-cu
 
-OUTPUTDIR="${OUTPUTDIR:-${SCRATCH:?SCRATCH is not set -- are you on the cluster?}/sat_solver/runs_dynamic}"
+OUTPUTDIR="${OUTPUTDIR:-${SCRATCH:?SCRATCH is not set -- are you on the cluster?}/sat_solver/runs_odd}"
 
 # Time left under the SLURM limit for the graceful stop. SIGTERM is sent at (limit - MARGIN); the binary then stops the cube in flight right away (that cube
 # is solved again by the next job) and exits. SIGKILL follows KILL_GRACE seconds later, which only has to cover that unwinding. MARGIN must be > KILL_GRACE.

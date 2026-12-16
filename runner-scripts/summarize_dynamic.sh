@@ -3,7 +3,7 @@
 #
 #   ./summarize_dynamic.sh [OUTPUTDIR] [--csv FILE] [--details] [--only-incomplete] [--refs-from auto|cubes|solutions|logs] [--verify] [--no-dedup] [--no-cache] [--rebuild-cache]
 #
-# OUTPUTDIR defaults to $SCRATCH/sat_solver/runs_dynamic. Only template_NNNN folders actually present are summarized.
+# OUTPUTDIR defaults to $SCRATCH/sat_solver/runs_odd. Only template_NNNN folders actually present are summarized.
 #
 # Cache (_CACHE.log): when a template is Completed, every value computed for it is saved to template_NNNN/_CACHE.log (plain key=value lines).
 #     Later runs read that single file instead of re-parsing all logs / solutions / blobs. The cache is ignored and rebuilt automatically when
@@ -52,7 +52,7 @@ while (( $# )); do
         *) OUTPUTDIR="$1"; shift ;;
     esac
 done
-OUTPUTDIR="${OUTPUTDIR:-${SCRATCH:?SCRATCH is not set; pass the output directory}/sat_solver/runs_dynamic}"
+OUTPUTDIR="${OUTPUTDIR:-${SCRATCH:?SCRATCH is not set; pass the output directory}/sat_solver/runs_odd}"
 [[ "$REFS_FROM" =~ ^(auto|cubes|solutions|logs)$ ]] || { echo "--refs-from must be auto, cubes, solutions or logs" >&2; exit 1; }
 [[ -d "$OUTPUTDIR" ]] || { echo "Not a directory: $OUTPUTDIR" >&2; exit 1; }
 
