@@ -22,7 +22,7 @@ SUBMIT_SCRIPT="$WORKDIR/submit_batch_dynamic.sh"
 JOBNAME="tpls_refine_odd"             # must match #SBATCH --job-name in run_array_task_dynamic.sh
 POLL_INTERVAL=1500                    # seconds between squeue checks while a round is in flight (25 min, jobs run for hours, no need to check more often)
 POST_ROUND_SLEEP=30                   # short cooldown after a round drains before the next submit_batch_dynamic.sh call
-MAX_INFLIGHT_TO_TOP_UP="${MAX_INFLIGHT_TO_TOP_UP:-0}"   # X: submit the next round once pending/running '$JOBNAME' tasks drop to <= this many (0 = old behavior, wait for a full drain)
+MAX_INFLIGHT_TO_TOP_UP="${MAX_INFLIGHT_TO_TOP_UP:-800}"   # X: submit the next round once pending/running '$JOBNAME' tasks drop to <= this many (0 = old behavior, wait for a full drain)
 LOCKFILE="$WORKDIR/.auto_submit_loop_dynamic.lock"
 LOOPLOG="$WORKDIR/auto_submit_loop_dynamic.log"
 # Per-round submit_batch_dynamic.sh output, kept for later debugging. In scratch since it can accumulate a lot of files 
@@ -91,7 +91,7 @@ log "=========================================================="
 
 # If we're restarting after an outage (e.g. login node reboot) and jobs  from a previous round are still queued/running, wait for those to
 # drain first instead of immediately re-scanning, submit_batch_dynamic.sh will just find nothing new to do anyway, and this avoids a wasted I/O-heavy pass right at startup
-n_inflight_at_start=$(squeue -u "$USER" -h -r -n "$JOBNAME" -t PD,R -o "%i" 2>/dev/null | wc -l)
+n_inflight_at_start=$(squeue -u "$USER" -h -r -n "$JOBNAME" -t PD,R,CF,S -o "%i" 2>/dev/null | wc -l)
 if (( n_inflight_at_start > MAX_INFLIGHT_TO_TOP_UP )); then
     log "Found $n_inflight_at_start '$JOBNAME' task(s) already in the queue at startup"
     log "(likely from before a restart) -- waiting for those to drop to <= $MAX_INFLIGHT_TO_TOP_UP before submitting more."
